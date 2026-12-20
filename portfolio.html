@@ -54,6 +54,7 @@
                 <li><a href="#certifications">Certifications</a></li>
                 <li><a href="research/index.html">Research</a></li>
                 <li><a href="#contact" class="nav-contact">Get in touch <span>↗</span></a></li>
+                <li><a href="#feedback">Feedback</a></li>
             </ul>
 
         </nav>
@@ -853,6 +854,103 @@
         </div>
     </div>
 </section>
+
+
+<!-- FEEDBACK -->
+<section class="section section-alt feedback-section" id="feedback">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <p class="eyebrow">YOUR INPUT MATTERS</p>
+            <h2>Leave Some <span class="text-gradient">Feedback.</span></h2>
+            <p class="section-subtitle">
+                Found something interesting? Have a suggestion, spotted an issue,
+                or simply want to share your thoughts? I'd like to hear from you.
+            </p>
+        </div>
+
+        <div class="feedback-layout reveal">
+
+            <div class="feedback-intro">
+                <span class="feedback-icon">
+                    <i data-lucide="message-square-text"></i>
+                </span>
+
+                <p class="card-category">OPEN CHANNEL // 001</p>
+                <h3>Help improve this space.</h3>
+
+                <p>
+                    Whether it's a technical observation, a design suggestion,
+                    or an idea for future research, every useful contribution
+                    is welcome.
+                </p>
+
+                <span class="feedback-terminal">
+                    root@cybersec:~$ feedback --submit
+                </span>
+            </div>
+
+            <form class="feedback-form" action="https://formspree.io/f/xgaynywn" method="POST">
+
+                <input type="hidden" name="_subject" value="New CyberSec Portfolio Feedback">
+
+                <div class="feedback-field">
+                    <label for="feedback-name">NAME <span>(OPTIONAL)</span></label>
+                    <input
+                        type="text"
+                        id="feedback-name"
+                        name="name"
+                        placeholder="How should I address you?"
+                    >
+                </div>
+
+                <div class="feedback-field">
+                    <label for="feedback-email">EMAIL <span>(OPTIONAL)</span></label>
+                    <input
+                        type="email"
+                        id="feedback-email"
+                        name="email"
+                        placeholder="Your email address"
+                    >
+                </div>
+
+                <div class="feedback-field">
+                    <label for="feedback-category">FEEDBACK CATEGORY</label>
+                    <select id="feedback-category" name="category" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="General feedback">General feedback</option>
+                        <option value="Technical suggestion">Technical suggestion</option>
+                        <option value="Bug or broken link">Bug / Broken link</option>
+                        <option value="Research idea">Research idea</option>
+                        <option value="Collaboration">Collaboration</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="feedback-field">
+                    <label for="feedback-message">MESSAGE</label>
+                    <textarea
+                        id="feedback-message"
+                        name="message"
+                        rows="5"
+                        placeholder="Write your feedback here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="button button-primary feedback-submit">
+                    Submit Feedback <i data-lucide="send"></i>
+                </button>
+
+                <p id="feedback-status" class="feedback-disclaimer" role="status" aria-live="polite">
+    Your feedback will be sent directly to my inbox.
+</p>
+
+            </form>
+        </div>
+    </div>
+</section>
+
 
 
     </main>

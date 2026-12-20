@@ -134,3 +134,61 @@ if (window.lucide) {
     } else {
     console.error("Lucide library failed to load.");
 }
+
+
+// FEEDBACK FORM SUBMISSION
+
+const feedbackForm = document.querySelector(".feedback-form");
+
+if (feedbackForm) {
+    feedbackForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const submitButton = feedbackForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        const statusMessage = document.getElementById("feedback-status");
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        statusMessage.textContent = "Transmitting feedback...";
+        statusMessage.style.color = "var(--muted)";
+
+        try {
+            const response = await fetch(feedbackForm.action, {
+                method: "POST",
+                body: new FormData(feedbackForm),
+                headers: {
+                    Accept: "application/json"
+                }
+            });
+
+            if (response.ok) {
+                feedbackForm.reset();
+
+                statusMessage.textContent =
+                    "✓ Feedback received successfully. Thank you!";
+
+                statusMessage.style.color = "var(--emerald)";
+            } else {
+                throw new Error("Submission failed");
+            }
+
+        } catch (error) {
+            statusMessage.textContent =
+                "Submission failed. Please try again.";
+
+            statusMessage.style.color = "#ff6b6b";
+        } finally {
+            submitButton.disabled = false;
+            submitButton.innerHTML =
+                'Submit Feedback <i data-lucide="send"></i>';
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+    });
+}

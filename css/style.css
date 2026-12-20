@@ -1699,3 +1699,173 @@ body {
         aspect-ratio: 16 / 9;
     }
 }
+
+
+/* FEEDBACK SECTION */
+
+.feedback-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 55px;
+    align-items: start;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.feedback-intro {
+    padding: 15px 0;
+}
+
+.feedback-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 25px;
+    color: var(--emerald);
+    background: rgba(0, 214, 143, 0.09);
+    border: 1px solid rgba(0, 214, 143, 0.2);
+    border-radius: 12px;
+}
+
+.feedback-icon i {
+    width: 25px;
+    height: 25px;
+}
+
+.feedback-intro h3 {
+    margin: 12px 0;
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+}
+
+.feedback-intro > p:not(.card-category) {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.feedback-terminal {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px;
+    color: var(--emerald);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feedback-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.feedback-field label {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.feedback-field label span {
+    color: var(--dim);
+}
+
+.feedback-field input,
+.feedback-field select,
+.feedback-field textarea {
+    width: 100%;
+    padding: 14px 15px;
+    color: var(--text);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    font: inherit;
+    transition: border-color 0.25s ease;
+}
+
+.feedback-field input:focus,
+.feedback-field select:focus,
+.feedback-field textarea:focus {
+    border-color: var(--emerald);
+}
+
+.feedback-field input::placeholder,
+.feedback-field textarea::placeholder {
+    color: var(--dim);
+}
+
+.feedback-field select {
+    cursor: pointer;
+}
+
+.feedback-field select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.feedback-field textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.feedback-submit {
+    align-self: flex-start;
+    border: none;
+    cursor: pointer;
+}
+
+.feedback-submit i {
+    width: 16px;
+    height: 16px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.feedback-disclaimer {
+    color: var(--dim);
+    font-size: 0.78rem;
+}
+
+/* FEEDBACK RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .feedback-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 25px;
+    }
+
+    .feedback-intro {
+        padding: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .feedback-layout {
+        padding: 20px;
+    }
+
+    .feedback-submit {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .feedback-terminal {
+        font-size: 0.65rem;
+    }
+}
