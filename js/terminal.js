@@ -3,16 +3,20 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("terminal-form");
     const input = document.getElementById("terminal-input");
     const output = document.getElementById("terminal-output");
+
     document.querySelector(".terminal-window")?.addEventListener("click", () => {
-    if (!input.disabled) {
-        input.focus();
-    }
-});
+        if (!input.disabled) {
+            input.focus();
+        }
+    });
 
     if (!form || !input || !output) return;
 
     const history = [];
     let historyIndex = -1;
+
+    const sleep = (ms) =>
+        new Promise(resolve => setTimeout(resolve, ms));
 
     const commands = {
         help: () => [
@@ -52,24 +56,12 @@ document.addEventListener("DOMContentLoaded", () => {
         neofetch: () => [
             "       .--.          root@cybersec",
             "      |o_o |         ----------------",
-            "      |:_/ |         OS: CerberSec Linux",
+            "      |:_/ |         OS: CyberSec Linux",
             "     //   \\ \\        Kernel: 6.8.0-sim",
             "    (|     | )       Shell: simulated-bash",
             "   /'\\_   _/`\\       Terminal: Web",
             "   \\___)=(___/       Status: Fictional"
         ],
-
-        hack: () => [
-
-    "[+] Initializing exploit...",
-    "[+] Scanning environment...",
-    "[+] Enumerating services...",
-    "[+] Establishing connection...",
-    
-    "[+] Access granted!",
-  
-    "[!] Just kidding. No system was accessed."
-],
 
         clear: () => {
             output.innerHTML = "";
@@ -83,69 +75,63 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     function printLine(text, type = "") {
-    const line = document.createElement("p");
-    line.className = `terminal-line ${type}`;
-    line.textContent = text;
-    output.appendChild(line);
-    output.scrollTop = output.scrollHeight;
-    return line;
-}
-
-async function typeLine(text, type = "", speed = 30) {
-    const line = document.createElement("p");
-    line.className = `terminal-line ${type}`;
-    output.appendChild(line);
-
-    for (const character of text) {
-        line.textContent += character;
+        const line = document.createElement("p");
+        line.className = `terminal-line ${type}`;
+        line.textContent = text;
+        output.appendChild(line);
         output.scrollTop = output.scrollHeight;
-        await sleep(speed);
+        return line;
     }
 
-    return line;
-}
-    // BOOT-UP ANIMATION
-const sleep = (ms) =>
-    new Promise(resolve => setTimeout(resolve, ms));
+    async function typeLine(text, type = "", speed = 30) {
+        const line = document.createElement("p");
+        line.className = `terminal-line ${type}`;
+        output.appendChild(line);
 
-
-async function bootSequence() {
-    input.disabled = true;
-
-    const bootMessages = [
-        { text: "CYBERSEC SYSTEM INITIALIZATION", type: "success", delay: 700 },
-        { text: "[+] Loading environment...", type: "success", delay: 900 },
-        { text: "[+] Checking system integrity...", type: "success", delay: 1000 },
-        { text: "[+] Initializing network interface...", type: "success", delay: 1100 },
-        { text: "[+] Running security diagnostics...", type: "success", delay: 1200 },
-        { text: "[!] UNAUTHORIZED ACCESS DETECTED", type: "alert", delay: 1300 },
-        { text: "[+] Establishing connection...", type: "success", delay: 1100 },
-        { text: "[+] ACCESS GRANTED", type: "success", delay: 1200 },
-        { text: "[!] Just kidding. No system was accessed.", type: "warning", delay: 18000 },
-        { text: " ", type: "", delay: 500 },
-        { text: "Welcome to the CyberSec interactive terminal.", type: "", delay: 500 },
-        { text: "Type 'help' to explore available commands.", type: "success", delay: 500 }
-    ];
-
-    for (const message of bootMessages) {
-        await sleep(message.delay);
-const line = await typeLine(message.text, message.type, 25);
-
-if (message.text === "[+] SIMULATION ACCESS GRANTED") {
-    line.classList.add("hack-space");
-}
-
-        if (message.text === "[+] SIMULATION ACCESS GRANTED") {
-            output.lastElementChild.classList.add("hack-space");
+        for (const character of text) {
+            line.textContent += character;
+            output.scrollTop = output.scrollHeight;
+            await sleep(speed);
         }
+
+        return line;
     }
 
-    input.disabled = false;
-    input.focus();
-}
+    // BOOT-UP ANIMATION
+    async function bootSequence() {
+        input.disabled = true;
 
+        const bootMessages = [
+            { text: "CYBERSEC SYSTEM INITIALIZATION", type: "success", delay: 700 },
+            { text: "[+] Loading environment...", type: "success", delay: 900 },
+            { text: "[+] Checking system integrity...", type: "success", delay: 1000 },
+            { text: "[+] Initializing network interface...", type: "success", delay: 1100 },
+            { text: "[+] Running security diagnostics...", type: "success", delay: 1200 },
+            { text: "[!] UNAUTHORIZED ACCESS DETECTED", type: "alert", delay: 1300 },
+            { text: "[+] Establishing connection...", type: "success", delay: 1100 },
+            { text: "[+] ACCESS GRANTED", type: "success", delay: 1200 },
+            { text: "[!] Just kidding. No system was accessed.", type: "warning", delay: 18000 },
+            { text: " ", type: "", delay: 500 },
+            { text: "Welcome to the CyberSec interactive terminal.", type: "", delay: 500 },
+            { text: "Type 'help' to explore available commands.", type: "success", delay: 500 }
+        ];
 
-    function runCommand(rawCommand) {
+        for (const message of bootMessages) {
+            await sleep(message.delay);
+
+            const line = await typeLine(message.text, message.type, 25);
+
+            if (message.text === "[+] ACCESS GRANTED") {
+                line.classList.add("hack-space");
+            }
+        }
+
+        input.disabled = false;
+        input.focus();
+    }
+
+    // COMMAND HANDLER
+    async function runCommand(rawCommand) {
         const command = rawCommand.trim().toLowerCase();
 
         printLine(`root@cybersec:~# ${rawCommand}`);
@@ -157,20 +143,49 @@ if (message.text === "[+] SIMULATION ACCESS GRANTED") {
             return;
         }
 
+        // ANIMATED HACK COMMAND
+        if (command === "hack") {
+            input.disabled = true;
+
+            const hackMessages = [
+                { text: "[+] Initializing exploit...", type: "success", delay: 900 },
+                { text: "[+] Scanning environment...", type: "success", delay: 1200 },
+                { text: "[+] Enumerating services...", type: "success", delay: 1400 },
+                { text: "[+] Establishing connection...", type: "success", delay: 1600 },
+                { text: "[+] Access granted!", type: "success", delay: 1800 },
+                { text: "[!] Just kidding. No system was accessed.", type: "warning", delay: 1200 }
+            ];
+
+            for (const message of hackMessages) {
+                await sleep(message.delay);
+
+                const line = await typeLine(
+                    message.text,
+                    message.type,
+                    30
+                );
+
+                if (message.text === "[+] Access granted!") {
+                    line.classList.add("hack-space");
+                }
+            }
+
+            input.disabled = false;
+            input.focus();
+            return;
+        }
+
+        // NORMAL COMMANDS
         if (commands[command]) {
             const result = commands[command]();
 
             result.forEach((line) => {
-    const type =
-        line.startsWith("[+]") ? "success" :
-        line.startsWith("[!]") ? "warning" : "";
+                const type =
+                    line.startsWith("[+]") ? "success" :
+                    line.startsWith("[!]") ? "warning" : "";
 
-    printLine(line, type);
-
-    if (line === "[+] Access granted!") {
-        output.lastElementChild.classList.add("hack-space");
-    }
-});
+                printLine(line, type);
+            });
 
             return;
         }
@@ -181,21 +196,23 @@ if (message.text === "[+] SIMULATION ACCESS GRANTED") {
         );
     }
 
-    form.addEventListener("submit", (event) => {
+    // COMMAND SUBMISSION
+    form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         const command = input.value.trim();
 
-        if (!command) return;
+        if (!command || input.disabled) return;
 
         history.push(command);
         historyIndex = history.length;
 
-        runCommand(command);
-
         input.value = "";
+
+        await runCommand(command);
     });
 
+    // COMMAND HISTORY
     input.addEventListener("keydown", (event) => {
         if (event.key === "ArrowUp") {
             event.preventDefault();
@@ -225,4 +242,3 @@ if (message.text === "[+] SIMULATION ACCESS GRANTED") {
 
     bootSequence();
 });
-
