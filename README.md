@@ -8,7 +8,7 @@
 
 *Exploring systems. Testing boundaries. Understanding what makes them secure.*
 
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-00D68F?style=for-the-badge&logo=firefox&logoColor=black)](YOUR_PORTFOLIO_URL)
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-00D68F?style=for-the-badge&logo=firefox&logoColor=black)](https://ajibola-eniola-portfolio.pages.dev)
 [![LinkedIn](https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eniola-ajibola/)
 [![YouTube](https://img.shields.io/badge/YOUTUBE-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@officialelectron_1)
 
